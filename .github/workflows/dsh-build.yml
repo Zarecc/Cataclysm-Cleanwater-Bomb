@@ -24,7 +24,7 @@ jobs:
         run: |
           keytool -genkeypair -keystore app/dsh.keystore -alias dsh -keyalg RSA -keysize 2048 \
             -validity 10000 -storepass dshpass123 -keypass dshpass123 -dname "CN=DSH"
-          printf 'storeFile=app/dsh.keystore\nstorePassword=dshpass123\nkeyAlias=dsh\nkeyPassword=dshpass123\n' > keystore.properties
+          printf 'storeFile=dsh.keystore\nstorePassword=dshpass123\nkeyAlias=dsh\nkeyPassword=dshpass123\n' > keystore.properties
       - name: Build experimental arm64
         working-directory: android
         run: |
