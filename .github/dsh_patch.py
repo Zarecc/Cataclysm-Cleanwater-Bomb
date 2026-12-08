@@ -25,8 +25,9 @@ static void perf_sample( bool presented )
         perf_last = now;
     }
     if( now - perf_last >= 5000 ) {
-        DebugLog( D_INFO, DC_ALL ) << "DSHPERF iters=" << perf_iters
-                                   << " presents=" << perf_presents;
+        fprintf( stderr, "DSHPERF iters=%u presents=%u\n",
+                 static_cast<unsigned>( perf_iters ),
+                 static_cast<unsigned>( perf_presents ) );
         perf_iters = 0;
         perf_presents = 0;
         perf_last = now;
@@ -52,6 +53,7 @@ edit('src/sdltiles.cpp', [
      's.present_ms = ms_until_elapsed_reaches( lastupdate, now, present_interval() );'),
     ('t.present_interval = interval;',
      't.present_interval = present_interval();'),
+    ('#include <cstring>', '#include <cstdio>\n#include <cstring>'),
     ('uint32_t effective_interval = present_interval();',
      'perf_sample( false );\n    uint32_t effective_interval = present_interval();'),
     ('void refresh_display()\n{\n    needupdate = false;',
