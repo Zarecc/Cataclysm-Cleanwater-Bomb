@@ -25,7 +25,7 @@ static void perf_sample( bool presented )
         perf_last = now;
     }
     if( now - perf_last >= 5000 ) {
-        fprintf( stderr, "DSHPERF iters=%u presents=%u\n",
+        fprintf( stderr, "DSHPERF iters=%u presents=%u\\n",
                  static_cast<unsigned>( perf_iters ),
                  static_cast<unsigned>( perf_presents ) );
         perf_iters = 0;
